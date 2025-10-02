@@ -21,7 +21,8 @@
 #   Call:    fourth_element([1, 2, 3, 4, 5])
 #   Returns: 4
 
-
+def fourth_element(list):
+    return list[3]
 
 # Method name: average
 # Purpose: returns the average (the mean) of the given list
@@ -29,8 +30,13 @@
 # Example:
 #   Call:    average([3, 1, 44, 1])
 #   Returns: 12.25
-
-
+def average(list):
+    total_sum = 0
+    numofnum = 0
+    for num in list:
+        total_sum = total_sum + num
+        numofnum = numofnum + 1
+    return total_sum / numofnum
 
 # Method name: lowest_squared
 # Purpose: returns the lowest number squared
@@ -38,7 +44,13 @@
 # Example:
 #   Call:    lowest_squared([5, 3, 44, 7])
 #   Returns: 9
+def lowest_squared(list):
+    low = list[0]
+    for num in list:
+        if num < low:
+            low = num
 
+    return low * low
 
 
 # Method name: highest_squared
@@ -48,6 +60,13 @@
 #   Call:    highest_squared([5, 3, 44, 7])
 #   Returns: 1936
 
+def highest_squared(list):
+    high = list[0]
+    for num in list:
+        if num > high:
+            high = num
+
+    return high * high
 
 
 # Method name: starts_with_a
@@ -57,6 +76,13 @@
 #   Call:    starts_with_a(['banana', 'apple', 'orange', 'avocado'])
 #   Returns: ['apple', 'avocado']
 
+def starts_with_a(list):
+    with_a = []
+    for i in list:
+        if i[0] == 'a':
+            with_a.append(i)
+    
+    return with_a
 
 
 # Method name: starts_with_a_vowel
@@ -66,6 +92,22 @@
 #   Call:    starts_with_a_vowel(['banana', 'apple', 'orange', 'avocado'])
 #   Returns: ['apple', 'orange', 'avocado']
 
+def starts_with_a_vowel(list):
+    with_vowel = []
+    for i in list:
+        if i[0] == 'a':
+            with_vowel.append(i)
+        elif i[0] == 'e':
+            with_vowel.append(i)
+        elif i[0] == 'i':
+            with_vowel.append(i)
+        elif i[0] == 'o':
+            with_vowel.append(i)
+        elif i[0] == 'u':
+            with_vowel.append(i)
+        
+    
+    return with_vowel
 
 
 # Method name: reverse_each_element
@@ -75,7 +117,11 @@
 #   Call:    reverse_each_element(['one', 'two'])
 #   Returns: ['eno', 'owt']
 
-
+def reverse_each_element(list):
+    reversed = []
+    for i in list:
+        reversed.append(i[::-1])
+    return reversed
 
 # Method name: sort_by_last_letter
 # Purpose: returns the list, sorted by the last letter alphabetically
@@ -84,7 +130,20 @@
 #   Call:    sort_by_last_letter(['banana', 'apple', 'carrot', 'avocado'])
 #   Returns: ['banana', 'apple', 'avocado', 'carrot']
 
+def sort_by_last_letter(list):
+    reversed_list = []
+    sorted_list = []
 
+    for i in list:
+        reversed_list.append(i[::-1])
+    
+    reversed_list.sort()
+
+    for i in reversed_list:
+        sorted_list.append(i[::-1])
+    
+    return sorted_list
+    
 
 # Method name: greater_than_5
 # Purpose: returns only numbers greater than 5
@@ -93,7 +152,13 @@
 #   Call:    greater_than_5([9, 3, 44, 7])
 #   Returns: [9, 44, 7]
 
+def greater_than_5(list):
+    greater_5 = []
+    for x in list:
+        if x > 5:
+            greater_5.append(x)
 
+    return greater_5
 
 # Method name: greater_than
 # Purpose: returns only the elements that are greater than the number provided
@@ -102,6 +167,13 @@
 #   Call:    greater_than([9, 3, 6, 44, 7, 7], 6)
 #   Returns: [9, 44, 7, 7]
 
+def greater_than(list, num):
+    greater_num = []
+    for x in list:
+        if x > num:
+            greater_num.append(x)
+
+    return greater_num
 
 
 # Method name: less_than
@@ -111,7 +183,13 @@
 #   Call:    less_than([9, 3, 6, 44, 1, 7, 7], 6)
 #   Returns: [3, 1]
 
+def less_than(list, num):
+    lesser_num = []
+    for x in list:
+        if x < num:
+            lesser_num.append(x)
 
+    return lesser_num
 
 # Method name: words_shorter_than
 # Purpose: returns only the elements that have fewer characters than the number provided
@@ -120,7 +198,13 @@
 #   Call:    words_shorter_than(['banana', 'apple', 'orange', 'nut', 'avocado'], 6)
 #   Returns: ['apple', 'nut']
 
-
+def words_shorter_than(list, num):
+    short = []
+    for i in list:
+        if len(i) < num:
+            short.append(i)
+        
+    return short
 
 # Method name: all_above
 # Purpose: returns True if all elements are greater than the number provided
@@ -130,6 +214,14 @@
 #   Returns: False
 #   Call:    all_above([9, 3, 6, 44, 1, 7, 7], 0)
 #   Returns: True
+
+def all_above(list, num):
+    for x in list:
+        if x <= num:
+            return False
+    
+    else:
+        return True
 
 
 
@@ -142,7 +234,13 @@
 #   Call:    all_below([9, 3, 6, 44, 1, 7, 7], 100)
 #   Returns: True
 
-
+def all_below(list, num):
+    for x in list:
+        if x >= num:
+            return False
+    
+    else:
+        return True
 
 # Method name: multiply_each_by
 # Purpose: returns a new list with each element multiplied by the number provided
@@ -151,7 +249,11 @@
 #   Call:    multiply_each_by([9, 3, 6, 44, 1, 7, 7], 2)
 #   Returns: [18, 6, 12, 88, 2, 14, 14]
 
-
+def multiply_each_by(list, num):
+    multiplied = []
+    for x in list:
+        multiplied.append(x*num)
+    return multiplied
 
 # == DICTIONARY EXERCISES ==
 
@@ -162,7 +264,11 @@
 #   Call:    values_summed({'cat': 4, 'person': 2, 'centipede': 100})
 #   Returns: 106
 
-
+def values_summed(dict):
+    total = 0
+    for key in dict:
+        total = total + dict[key] 
+    return total 
 
 # Method name: add_key_value_pair
 # Purpose: returns the dictionary with the new key and value added
@@ -171,7 +277,11 @@
 #   Call:    add_key_value_pair({'cat': 4, 'person': 2, 'centipede': 100}, 'dog', 4)
 #   Returns: {'cat': 4, 'person': 2, 'centipede': 100, 'dog': 4}
 
-
+def add_key_value_pair(dict, key, value):
+    
+    dict[key] = value
+    # dict.update({key:value})
+    return dict
 
 # Method name: remove_key_value_pair
 # Purpose: returns the dictionary with the key and value removed
@@ -180,7 +290,12 @@
 #   Call:    remove_key_value_pair({'cat': 4, 'person': 2, 'centipede': 100}, 'cat')
 #   Returns: {'person': 2, 'centipede': 100}
 
-
+def remove_key_value_pair(dict, key):
+    removed = {}
+    for i in dict:
+            if i != key:
+                removed[i] = dict[i]
+    return removed
 
 # Method name: where_value_below
 # Purpose: returns key value pairs where the value is less than the number provided
@@ -189,6 +304,13 @@
 #   Call:    where_value_below({'cat': 4, 'person': 2, 'centipede': 100}, 5)
 #   Returns: {'cat': 4, 'person': 2}
 
+def where_value_below(dict, num):
+    below = {}
+    for i in dict:
+        if dict[i] < num:
+            below[i] = dict[i]
+    
+    return below
 
 
 # Method name: where_key_starts_with
@@ -198,4 +320,9 @@
 #   Call:    where_key_starts_with({'cat': 4, 'person': 2, 'centipede': 100}, 'c')
 #   Returns: {'cat': 4, 'centipede': 100}
 
-
+def where_key_starts_with(dict, letter):
+    starts = {} 
+    for keys in dict:
+        if keys[0] == letter:
+            starts[keys] = dict[keys]
+    return starts
