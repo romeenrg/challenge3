@@ -64,8 +64,18 @@
 #   > greeter.good_morning('Bobby')
 #   'Good morning, Bobby!'
 
+class Greeter():
+    def hello(self, name):
+        return f'Hello, {name}!'
 
+    def goodbye(self, name):
+        return f'Goodbye, {name}!'
 
+    def good_night(self, name):
+        return f'Good night, {name}!'
+    
+    def good_morning(self, name):
+        return f'Good morning, {name}!'
 # Class name: Basket
 # Purpose: store a list of items
 # Methods:
@@ -85,6 +95,15 @@
 #   > basket.list_items()
 #   ['apple', 'banana', 'orange']
 
+class Basket():
+    def __init__(self):
+        self.items = []
+
+    def add(self, item):
+        self.items.append(item)
+
+    def list_items(self):
+        return self.items
 
 
 # Class name: Calculator
@@ -120,8 +139,35 @@
 #   > calculator.list_history()
 #   [3, 12, -1, 0.875]
 
+class Calculator():
 
+    def __init__(self):
+        self.total = 0
+        self.history = []
+        return 
 
+    def add(self, num1, num2):
+        self.total = num1 + num2
+        self.history.append(self.total)
+        return self.total
+    
+    def multiply(self, num1, num2):
+        self.total = num1 * num2
+        self.history.append(self.total)
+        return self.total
+    
+    def subtract(self, num1, num2):
+        self.total = num1 - num2
+        self.history.append(self.total)
+        return self.total
+    
+    def divide(self, num1, num2):
+        self.total = num1 / num2
+        self.history.append(self.total)
+        return self.total
+    
+    def list_history(self):
+        return self.history
 # Class name: Cohort
 # Purpose: store a list of students
 # Methods:
@@ -145,6 +191,26 @@
 #   [{'name' : 'Jo', 'employer' : 'NASA'}, {'name' : 'Alex', 'employer' : 'NASA'}, {'name' : 'Bobby', 'employer' : 'Google'}]
 #   > cohort.list_employed_by('NASA')
 #   [{'name' : 'Jo', 'employer' : 'NASA'}, {'name' : 'Alex', 'employer' : 'NASA'}]
+
+class Cohort():
+    
+    def __init__(self):
+        self.students = []
+    
+    def add_student(self, dict):
+        self.students.append(dict)
+
+    def list_students(self):
+        return list(self.students)
+
+
+    def list_employed_by(self, search):
+        employed = []
+        for i in self.students:
+            if i['employer'] == search:
+                employed.append(i)
+        
+        return employed
 
 
 
@@ -182,4 +248,49 @@
 #   > person.get_pets()
 #   'Alex has 3 pets: a cat called Arthur, a dog called Judith, a goldfish called Gwen'
 
+class Person():
+    
+    def __init__(self, dict):
+        self.complex_dict = dict 
+        
+    def get_work_address(self):
+        self.building_street_list = self.complex_dict['addresses']
 
+        for key in self.building_street_list:
+            if key['name'] == 'work':
+                self.building = key['building']
+                self.street = key['street']
+        return f'{self.building} {self.street}'
+    
+
+    def get_home_address(self):
+        self.building_street_list = self.complex_dict['addresses']
+
+        for key in self.building_street_list:
+            if key['name'] == 'home':
+                self.building = key['building']
+                self.street = key['street']
+        return f'{self.building} {self.street}'
+    
+    # def get_pets(self):
+    #     self.name = self.complex_dict['name']
+
+    def get_pets(self):
+        self.name = self.complex_dict['name']
+
+        self.pets_lists = self.complex_dict['pets']
+        self.name_list = []
+        self.animal_list = []
+        count = 0
+
+        for key in self.pets_lists:
+            self.name_list.append(key['name'])
+            self.animal_list.append(key['animal'])
+
+            count = count + 1
+
+        return f'{self.name} has {count} pets: a {self.animal_list[0]} called {self.name_list[0]}, a {self.animal_list[1]} called {self.name_list[1]}, a {self.animal_list[2]} called {self.name_list[2]}'
+
+
+
+        
